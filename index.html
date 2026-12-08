@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welke taken kosten jou de meeste tijd?</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7ca73f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316201a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%237ca73f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="balk">
+  <div class="balk-links">
+    <button type="button" class="terug" id="terug" hidden aria-label="Terug naar het vorige scherm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>Terug</span></button>
+    <div class="merk"><span class="stip"></span>Spring <em>· werktijd</em></div>
+  </div>
+  <div class="balk-rechts"><div class="status" id="status" aria-live="polite"></div><button type="button" class="chip geluid" id="geluid-knop" hidden aria-pressed="false" title="Geluid bij het invullen aan of uit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path class="golf1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="golf2" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="kruis" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Geluid</span></button><button type="button" class="chip" id="profiel-chip" title="Je gegevens wijzigen" hidden></button></div>
+</header>
+
+<main>
+  <!-- 0. Voorblad: welkom en de uitleg in een paar stappen (de stappen heten .w-stap; app.js telt ze zelf) -->
+  <section class="scherm" id="scherm-welkom">
+    <div class="paneel smal">
+      <div class="w-stappen" id="w-stappen" aria-live="polite">
+        <div class="w-stap aan">
+          <div class="held" id="held" aria-hidden="true"></div>
+          <p class="kicker" data-t="begin.kicker"></p>
+          <h1 data-t="begin.titel"></h1>
+          <p class="intro" data-t="begin.welkom"></p>
+        </div>
+        <div class="w-stap">
+          <h2 class="w-kop" data-t="begin.waarom_kop"></h2>
+          <p class="intro" data-t="begin.intro1"></p>
+          <p class="intro" data-t="begin.intro2"></p>
+        </div>
+        <div class="w-stap">
+          <h2 class="w-kop" data-t="begin.zoeken_kop"></h2>
+          <p class="uitleg" data-t="begin.zoeken"></p>
+          <div class="vb">
+            <div class="vb-kolom goed"><b data-t="begin.goed_kop"></b><span data-t-doos data-tegel><span data-t="begin.goed1"></span></span><span data-t-doos data-tegel><span data-t="begin.goed2"></span></span><span data-t-doos data-tegel><span data-t="begin.goed3"></span></span></div>
+            <div class="vb-kolom breed"><b data-t="begin.breed_kop"></b><span data-t-doos><span data-t="begin.breed1"></span></span><span data-t-doos><span data-t="begin.breed2"></span></span><span data-t-doos><span data-t="begin.breed3"></span></span></div>
+          </div>
+        </div>
+        <div class="w-stap">
+          <h2 class="w-kop" data-t="begin.werkt_kop"></h2>
+          <div class="w-punten">
+            <div class="w-punt" data-t-doos><b data-t="begin.stap1_kop"></b><p data-t="begin.stap1"></p></div>
+            <div class="w-punt" data-t-doos><b data-t="begin.stap2_kop"></b><p data-t="begin.stap2"></p></div>
+            <div class="w-punt" data-t-doos><b data-t="begin.stap_ai_kop"></b><p data-t="begin.stap_ai"></p></div>
+          </div>
+        </div>
+        <div class="w-stap">
+          <h2 class="w-kop" data-t="begin.slot_kop"></h2>
+          <div class="w-punten">
+            <div class="w-punt" data-t-doos><b data-t="begin.stap3_kop"></b><p data-t="begin.stap3"></p></div>
+            <div class="w-punt" data-t-doos><b data-t="begin.stap4_kop"></b><p data-t="begin.stap4"></p></div>
+          </div>
+          <p class="klein" data-t="begin.klein"></p>
+          <button type="button" class="link gegevens-link" data-gegevens><span data-t="begin.gegevens_link"></span></button>
+        </div>
+      </div>
+      <div class="w-voet" id="w-voet">
+        <div class="w-stippen" id="w-stippen" role="group" aria-label="Stappen van de uitleg"></div>
+        <span class="w-teller" id="w-teller"></span>
+        <button type="button" class="pil groot" id="w-verder"><span data-t="begin.verder"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5L18 12l-5.5 5.5"/></svg></button>
+        <button type="button" class="pil groot klaar uit" id="welkom-knop"><span data-t="begin.knop"></span></button>
+      </div>
+      <p class="melding" id="welkom-melding"></p>
+    </div>
+  </section>
+
+  <!-- 1. Start -->
+  <section class="scherm" id="scherm-start" hidden>
+    <div class="paneel smal">
+      <p class="kicker">Eerst even over jou</p>
+      <h1>Wie vult dit in?</h1>
+      <p class="intro">Zo kunnen we de uitkomsten per Business Unit en rol naast elkaar leggen.</p>
+      <div class="velden">
+        <label class="veld breed"><span>Business Unit</span><button type="button" class="kiezer" id="p-bu" data-leeg="Kies je BU"></button></label>
+        <label class="veld breed" id="p-bu-anders-veld" hidden><span>Welke Business Unit?</span><input id="p-bu-anders" autocomplete="off" maxlength="120" placeholder="Typ de naam"></label>
+        <label class="veld"><span>Rol</span><button type="button" class="kiezer" id="p-rol" data-leeg="Kies je rol"></button></label>
+        <label class="veld"><span>Werkuren per week</span><input id="p-uren" inputmode="decimal" autocomplete="off" value="40"></label>
+        <label class="veld breed"><span>Naam <small>mag je leeg laten</small></span><input id="p-naam" autocomplete="name" placeholder=""></label>
+      </div>
+      <button class="pil groot" id="start-knop">Verder</button>
+      <p class="melding" id="start-melding"></p>
+      <button type="button" class="link" id="wis-knop" hidden>Alles wissen en opnieuw beginnen</button>
+      <button type="button" class="link gegevens-link" data-gegevens>Hoe we met je gegevens omgaan</button>
+    </div>
+  </section>
+
+  <!-- Gegevens: hoe we ermee omgaan. Te openen vanaf elk scherm; hoort niet bij de vaste volgorde. -->
+  <section class="scherm" id="scherm-gegevens" hidden>
+    <div class="paneel smal">
+      <p class="kicker" data-t="gegevens.kicker"></p>
+      <h1 data-t="gegevens.titel"></h1>
+      <p class="intro" data-t="gegevens.intro"></p>
+      <div class="g-blokken">
+        <section class="g-blok" data-t-doos><h2 data-t="gegevens.k1"></h2><p data-t="gegevens.t1"></p></section>
+        <section class="g-blok" data-t-doos><h2 data-t="gegevens.k2"></h2><p data-t="gegevens.t2"></p></section>
+        <section class="g-blok" data-t-doos><h2 data-t="gegevens.k3"></h2><p data-t="gegevens.t3"></p></section>
+        <section class="g-blok" data-t-doos><h2 data-t="gegevens.k4"></h2><p data-t="gegevens.t4"></p></section>
+        <section class="g-blok" data-t-doos><h2 data-t="gegevens.k5"></h2><p data-t="gegevens.t5"></p></section>
+        <section class="g-blok" data-t-doos><h2 data-t="gegevens.k6"></h2><p data-t="gegevens.t6"></p></section>
+        <section class="g-blok" data-t-doos><h2 data-t="gegevens.k7"></h2><p data-t="gegevens.t7"></p></section>
+        <section class="g-blok" data-t-doos><h2 data-t="gegevens.k8"></h2><p data-t="gegevens.t8"></p></section>
+      </div>
+      <div class="g-kenmerk" id="g-kenmerk-blok"><span>Jouw kenmerk</span><b id="g-kenmerk"></b><button type="button" class="link" id="g-kopieer">Kopiëren</button></div>
+      <p class="uitleg" data-t="gegevens.contact"></p>
+      <button class="pil groot" id="g-terug">Terug naar de enquête</button>
+    </div>
+  </section>
+
+  <!-- 3. Bouwen -->
+  <section class="scherm" id="scherm-bouw" hidden>
+    <div class="paneel breed-paneel">
+      <nav class="thema-rail" id="thema-rail" aria-label="De onderwerpen die je langsloopt"></nav>
+      <div class="bouw">
+        <div class="links">
+          <p class="kicker" id="bouw-kicker"></p>
+          <h2 class="thema-vraag" id="thema-vraag"></h2>
+          <div class="thema-vb" id="thema-vb-blok"><p class="label eerste" id="thema-vb-kop"></p><div class="sys-rij" id="thema-vb"></div></div>
+          <div class="vervolg" id="vervolg" hidden><p><small id="vervolg-taak"></small><span id="vervolg-vraag"></span></p><div class="vervolg-knoppen"><button type="button" class="pil" id="vervolg-ja">Ja, dat kost ook tijd</button><button type="button" class="pil licht" id="vervolg-nee">Nee</button></div></div>
+          <p class="zin" id="zin"></p>
+          <div class="zin-balk" id="zin-balk" aria-hidden="true"></div>
+          <div class="precies">
+            <input id="precies" maxlength="200" placeholder="Toelichting in eigen woorden. Mag je leeg laten." autocomplete="off">
+            <button class="pil" id="voeg-toe">Toevoegen <kbd>↵</kbd></button>
+            <button class="pil licht" id="annuleer" hidden>Annuleren <kbd>esc</kbd></button>
+          </div>
+          <p class="hint"><span id="hint"></span> <button type="button" class="link" id="keer-knop" hidden>Per keer invullen</button> <button type="button" class="link" id="leeg-knop" hidden>Zin leegmaken</button></p>
+          <div class="thema-voet"><button type="button" class="pil licht" id="thema-verder"></button></div>
+        </div>
+        <aside class="rechts">
+          <div class="toneel-doos">
+            <div class="toneel" id="toneel" title="Klik op het elfje"></div>
+            <button type="button" class="elf-wolkje" id="elf-wolkje" hidden></button>
+            <div class="uurbadge" id="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true" id="ring-svg"><circle class="baan" cx="60" cy="60" r="52"/></svg>
+              <div class="ring-tekst"><b id="ring-uren">0</b><span>uur per week</span></div>
+            </div>
+          </div>
+          <p class="volgende" id="volgende" aria-live="polite"></p>
+          <div class="voortgang">
+            <div class="doelen" aria-label="Wat je tot nu toe hebt ingevuld">
+              <div class="doel" id="doel-taken"><span>Taken</span><b id="doel-taken-tekst">0</b><div class="pips" id="doel-pips"></div></div>
+              <div class="doel" id="doel-week"><span>Werkweek</span><b id="doel-week-tekst">0%</b><i class="schaal"><u></u></i></div>
+            </div>
+            <div class="medailles" id="medailles" aria-label="Mijlpalen"></div>
+            <p class="ring-sub" id="ring-sub">Begin met wat je de meeste tijd kost</p>
+          </div>
+          <button class="pil groot dof" id="klaar-knop">Afronden</button>
+        </aside>
+      </div>
+      <ol class="regels" id="regels"></ol>
+    </div>
+  </section>
+
+  <!-- 3. Controle -->
+  <section class="scherm" id="scherm-controle" hidden>
+    <div class="paneel smal">
+      <p class="kicker">Even controleren</p>
+      <h1 id="c-titel"></h1>
+      <p class="intro" id="c-tekst"></p>
+      <p class="label eerste">Je taken, van groot naar klein</p>
+      <ol class="c-lijst" id="c-lijst"></ol>
+      <label class="veld extra"><span>Is er nog een andere terugkerende werkzaamheid waarvan jij vindt dat we die absoluut moeten onderzoeken? <small>mag je leeg laten</small></span>
+        <textarea id="c-extra" maxlength="1000" rows="3" placeholder="Alleen invullen als je vindt dat we hierboven een belangrijke kans missen."></textarea></label>
+      <div class="knoppen stapel" id="c-knoppen">
+        <button class="pil groot klaar" id="c-ja">Ja, dit zijn mijn taken</button>
+        <button class="pil licht" id="c-nee">Ik vul nog wat aan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Spiegel -->
+  <section class="scherm" id="scherm-spiegel" hidden>
+    <div class="paneel midden-paneel">
+      <p class="kicker" data-t="eind.kicker"></p>
+      <h1 data-t="eind.titel"></h1>
+      <p class="intro" id="spiegel-zin"></p>
+      <div class="spiegel-kop">
+        <div class="ring groot">
+          <svg viewBox="0 0 120 120" aria-hidden="true" id="spiegel-ring"><circle class="baan" cx="60" cy="60" r="52"/></svg>
+          <div class="ring-tekst"><b id="spiegel-totaal">0</b><span data-t="eind.ring"></span></div>
+        </div>
+        <div class="legenda" id="spiegel-legenda"></div>
+      </div>
+      <p class="label" data-t="eind.doet_kop"></p>
+      <div class="balken" id="spiegel-balken"></div>
+      <p class="label" data-t="eind.top_kop"></p>
+      <div class="top" id="spiegel-top"></div>
+      <div class="vergelijk">
+        <p class="vergelijk-kop" data-t="eind.vergelijk_kop"></p>
+        <p class="uitleg" data-t="eind.vergelijk_tekst"></p>
+        <div class="vstap">
+          <b>1</b>
+          <div>
+            <p class="vstap-titel" data-t="eind.stap_pdf"></p>
+            <button class="pil groot klaar" id="pdf-knop"><span data-t="eind.pdf"></span></button>
+            <p class="melding" id="pdf-melding" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="vstap">
+          <b>2</b>
+          <div>
+            <p class="vstap-titel" data-t="eind.stap_mail"></p>
+            <div class="mail-rij"><input id="mail-adres" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="je e-mailadres" aria-label="Je e-mailadres"><button type="button" class="pil" id="mail-knop"><span data-t="eind.mail_knop"></span></button></div>
+            <p class="melding" id="mail-melding" aria-live="polite"></p>
+            <p class="klein" data-t="eind.mail_klein"></p>
+            <button type="button" class="link gegevens-link" data-gegevens>Hoe we met je gegevens omgaan</button>
+          </div>
+        </div>
+      </div>
+      <div class="knoppen">
+        <button class="pil licht" id="terug-knop"><span data-t="eind.knop"></span></button>
+      </div>
+      <p class="klein" data-t="eind.klein"></p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden><span id="toast-tekst"></span><button type="button" id="toast-knop">Ongedaan maken</button></div>
+
+<div class="lijst" id="lijst" hidden>
+  <input id="lijst-zoek" autocomplete="off" spellcheck="false">
+  <ul id="lijst-opties" role="listbox"></ul>
+</div>
+
+<script src="config.js"></script>
+<script src="lijsten.js"></script>
+<script src="onderwerpen.js"></script>
+<script src="teksten.js"></script>
+<script src="js/beeld.js"></script>
+<script src="js/feest.js"></script>
+<script src="js/elfje.js"></script>
+<script src="js/tekst.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/opslag.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
